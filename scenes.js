@@ -38,7 +38,7 @@ window.ITEMS = [
     { name:"二重", sw:"#fdeae2 url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%23fdeae2'/%3E%3Cellipse cx='20' cy='24' rx='6' ry='7' fill='%238a6257'/%3E%3Cpath d='M8 24Q20 11 32 24' fill='none' stroke='%234a3430' stroke-width='3'/%3E%3Cpath d='M8 17Q20 5 32 17' fill='none' stroke='%23c98474' stroke-width='1.8'/%3E%3C/svg%3E\") center/cover", fx:"折り目がはっきり見える、ぱっちりした目", look:{fold:1,open:1} },
     { name:"奥二重", sw:"#fdeae2 url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%23fdeae2'/%3E%3Cellipse cx='20' cy='24' rx='6' ry='7' fill='%238a6257'/%3E%3Cpath d='M8 24Q20 11 32 24' fill='none' stroke='%234a3430' stroke-width='3'/%3E%3Cpath d='M6 21Q12 13 20 13' fill='none' stroke='%23c98474' stroke-width='1.8'/%3E%3C/svg%3E\") center/cover", fx:"折り目が、目じりの方だけ見える", look:{fold:0.5,open:0.93} },
     { name:"一重", sw:"#fdeae2 url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%23fdeae2'/%3E%3Cellipse cx='20' cy='24' rx='6' ry='7' fill='%238a6257'/%3E%3Cpath d='M8 24Q20 11 32 24' fill='none' stroke='%234a3430' stroke-width='3'/%3E%3C/svg%3E\") center/cover", fx:"折り目のない、すっきりした目もと", look:{fold:0,open:0.84} } ]},
-  /* ---------- 髪と服（この3つを選んでいる間は、着がえた姿で見せる）---------- */
+  /* ---------- 髪と服（この5つを選んでいる間は、着がえた姿で見せる）---------- */
   { key:"bang", g:9, self:1, name:"前髪", view:"dress", v:0, eff:"できあがりの時の前髪",
     info:["前髪で、顔の形とまゆの見え方が変わります。どの前髪も、どの後ろ髪とも組み合わせられます。","おでこ。","おでこがかくれると、目もとが主役になります。おでこを出すと、まゆと肌のつやが目立ちます。顔の横に毛をたらすと、顔が細く見えます。","さいご。"], colors:[
     { name:"うすめ", sw:FRONT_IMG.thin.sw, fx:"おでこがすける前髪。やさしくて、今っぽい印象", look:"thin" },
@@ -109,6 +109,25 @@ window.ITEMS = [
     { name:"花柄", sw:BODY_IMG.floral.sw, fx:"小花のワンピース。そばかすと、さくら色に合う", look:"floral" },
     { name:"タートル", sw:BODY_IMG.turtle.sw, fx:"こげ茶のタートルネック。レンガ色やモカのメイクに", look:"turtle" },
     { name:"もこもこ", sw:BODY_IMG.moko.sw, fx:"しま模様のルームウェア。すっぴん風のメイクに", look:"moko" } ]},
+  { key:"dye", g:9, self:1, name:"服の色", view:"wear", v:0, eff:"えらんだ服の、布の色をかえる",
+    info:["顔のすぐ下にある色なので、服の色で、肌やメイクの見え方が変わります。","えらんだ服の布。えりやリボン、花の柄は、もとのまま残ります。","服の色を、口紅かチークの色に近づけると、まとまって見えます。","服をえらんだあと。"], colors:[
+    { name:"もとの色", sw:"linear-gradient(135deg,#f6c9d6,#f6e3b4 35%,#bfe0d2 65%,#c9c0ea)", fx:"その服の、もとの色", look:null },
+    { name:"ホワイト", sw:"#f6f3f4", fx:"どの色のメイクにも合う。顔が明るく見える", look:"#f6f3f4" },
+    { name:"ベージュ", sw:"#dfc7aa", fx:"やわらかい印象。茶色やオレンジのメイクに合う", look:"#dfc7aa" },
+    { name:"ブラウン", sw:"#85604d", fx:"落ち着いた印象。レンガ色やモカの口紅に合う", look:"#85604d" },
+    { name:"グレー", sw:"#a8a5ad", fx:"ひかえめな色。くすみ色のメイクに合う", look:"#a8a5ad" },
+    { name:"ブラック", sw:"#443e44", fx:"引きしまって見える。赤い口紅や、はっきりした目もとに", look:"#443e44" },
+    { name:"ピンク", sw:"#f0afc0", fx:"顔色が明るく見える。ピンクのチークと口紅に", look:"#f0afc0" },
+    { name:"レッド", sw:"#b93c45", fx:"はなやか。口紅も赤にすると、まとまる", look:"#b93c45" },
+    { name:"オレンジ", sw:"#e59b66", fx:"元気な印象。コーラルやオレンジのメイクに合う", look:"#e59b66" },
+    { name:"イエロー", sw:"#f2d98e", fx:"明るい印象。オレンジや茶色のメイクに合う", look:"#f2d98e" },
+    { name:"グリーン", sw:"#71917a", fx:"赤い口紅と反対の色。口もとが目立つ", look:"#71917a" },
+    { name:"ミント", sw:"#b5dccd", fx:"すずしい印象。うすいピンクのメイクに合う", look:"#b5dccd" },
+    { name:"水色", sw:"#aed0e8", fx:"すずしい印象。青みのピンクやラメに合う", look:"#aed0e8" },
+    { name:"ブルー", sw:"#4f76b3", fx:"さわやかな印象。ブラウンの目もとが引き立つ", look:"#4f76b3" },
+    { name:"ネイビー", sw:"#3b3f69", fx:"きちんとした印象。赤やローズの口紅に合う", look:"#3b3f69" },
+    { name:"ラベンダー", sw:"#cbbae6", fx:"やさしい印象。紫や青みのピンクに合う", look:"#cbbae6" },
+    { name:"パープル", sw:"#7f5f9c", fx:"大人っぽい印象。プラムやモーヴに合う", look:"#7f5f9c" } ]},
 
   /* ---------- はだ ---------- */
   { key:"primer", g:0, name:"下地", view:"mid", v:75, eff:"色の力で、はだの悩みを打ち消す",

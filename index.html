@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>理想メイクシミュレーター</title>
-<meta name="description" content="すっぴんの顔に、好きな色を好きな濃さで。30種類のコスメに、ほくろ・シール・落書き、5,200通りの髪型と服まで。理想のメイクを自由に作れます。">
+<meta name="description" content="すっぴんの顔に、好きな色を好きな濃さで。30種類のコスメに、ほくろ・シール・落書き、5,200通りの髪型と服、服の色まで。理想のメイクを自由に作れます。">
 <meta property="og:title" content="理想メイクシミュレーター">
 <meta property="og:description" content="すっぴんの顔に、好きな色を好きな濃さで。理想のメイクを自由に作ろう。">
 <meta property="og:type" content="website">
@@ -18,9 +18,9 @@
 <link rel="apple-touch-icon" href="icon.png">
 <style>
   /* 書体: Zen Maru Gothic（SIL OFL 1.1）から、使う文字だけを取り出したもの。作り直しは tools/build_font.py */
-  @font-face{font-family:"FreeMaru";font-weight:500;font-display:swap;src:url(fonts/maru-500.woff2?v=6) format("woff2")}
-  @font-face{font-family:"FreeMaru";font-weight:700;font-display:swap;src:url(fonts/maru-700.woff2?v=6) format("woff2")}
-  @font-face{font-family:"FreeMaru";font-weight:900;font-display:swap;src:url(fonts/maru-900.woff2?v=6) format("woff2")}
+  @font-face{font-family:"FreeMaru";font-weight:500;font-display:swap;src:url(fonts/maru-500.woff2?v=7) format("woff2")}
+  @font-face{font-family:"FreeMaru";font-weight:700;font-display:swap;src:url(fonts/maru-700.woff2?v=7) format("woff2")}
+  @font-face{font-family:"FreeMaru";font-weight:900;font-display:swap;src:url(fonts/maru-900.woff2?v=7) format("woff2")}
   :root{ --ink:#6b3f50; --sub:#8a5a6a; --pink:#e98aa6; --rose:#cf5b80; --line:#e3b6c4; --paper:#fffaf8; --safe:env(safe-area-inset-bottom,0px); }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;font-family:"FreeMaru","Hiragino Maru Gothic ProN","Yu Gothic UI","Meiryo",sans-serif;font-weight:500;background:#f3c9d6;color:var(--ink);-webkit-user-select:none;user-select:none}
@@ -232,7 +232,7 @@
 <script src="face.js?v=1"></script>
 <script src="style.js?v=6"></script>
 <script src="pouch.js?v=1"></script>
-<script src="scenes.js?v=9"></script>
+<script src="scenes.js?v=10"></script>
 <script src="audio.js?v=1"></script>
 <script>
 "use strict";
@@ -380,8 +380,8 @@ function bake(name,key,fn){ let e=BAKED[name]; const x=250,y=340,w=524,h=640;
 /* ================= 顔をえらぶ（肌の色・悩み・目の形・髪の色）=================
    元の絵は1組だけ。色は、はだと髪の部分だけを塗りかえた絵を作る。目の形は、描き終わった顔の目のまわりを、たてに動かして作る（warp）。
    me = { 項目: [えらんだ番号, 形の番号] } */
-let me={skin:[0,0],trouble:[0,0],eye:[0,0],hair:[0,0],style:[1,0],bang:[0,0],wear:[1,0]};
-const self=k=>{ const d=mode==="title"&&DEMO[demo]; return ITEMS.find(i=>i.key===k).colors[d&&k in d?d[k]:me[k][0]].look; }, lidType=()=>self("eye"), tilt=()=>ITEMS.find(i=>i.key==="eye").shapes[me.eye[1]][0];
+let me={skin:[0,0],trouble:[0,0],eye:[0,0],hair:[0,0],style:[1,0],bang:[0,0],wear:[1,0],dye:[0,0]};
+const self=k=>{ const d=mode==="title"&&DEMO[demo]; if(d&&k==="dye") return null; return ITEMS.find(i=>i.key===k).colors[d&&k in d?d[k]:me[k][0]].look; }, lidType=()=>self("eye"), tilt=()=>ITEMS.find(i=>i.key==="eye").shapes[me.eye[1]][0];
 const rgb=h=>{ const n=parseInt(h.slice(1),16); return [n>>16,(n>>8)&255,n&255]; }, hex=a=>"#"+a.map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,"0")).join("");
 const onSkin=(c,k)=>{ const a=rgb(c), b=rgb(self("skin")[0]||"#ffffff"); return hex(a.map((v,i)=>v*(1+(b[i]/255-1)*(k==null?1:k)))); };      // 明るい肌用の色を、えらんだ肌に合わせる
 // はだ・髪の場所（絵ごとに1回だけ調べる）。はだは線まで少し広げて、ふちに明るい線が残らないようにする
@@ -395,7 +395,7 @@ const BALD=new Map();
 function bald(img){ let c=BALD.get(img); if(c) return c; c=document.createElement("canvas"); c.width=1024; c.height=1536; const t=c.getContext("2d",CX), main=g; g=t; g.drawImage(img,0,0,1024,1536);
   g.save(); headClip(); g.clip(); const d=g.createLinearGradient(0,470,0,520); d.addColorStop(0,"#fdebe4"); d.addColorStop(1,"#fdebe400"); g.fillStyle=d; g.fillRect(200,270,624,250); for(const x of [240,744]) { const e=g.createLinearGradient(x?x===240?268:756:0,0,x===240?292:732,0); e.addColorStop(0,"#fdebe4"); e.addColorStop(1,"#fdebe400"); g.fillStyle=e; g.fillRect(x===240?240:732,500,52,150); } g.restore(); g=main; BALD.set(img,c); return c; }
 // いまの姿の絵。髪型と服の組み合わせごとに作る。ヘアバンドとバスローブなら、もとの絵のまま（null）
-const styleKey=()=>{ const h=self("style"), w=self("wear"); return h||w!=="robe"?h+"+"+w+"+"+(h?self("bang"):""):""; };
+const styleKey=()=>{ const h=self("style"), w=self("wear"), c=self("dye")||""; return h||c||w!=="robe"?h+"+"+w+"+"+(h?self("bang"):"")+"+"+c:""; };
 function wear(){ const k=dressed&&styleKey(); if(!k) return null; if(!SHOW[k]) late(); else SHOW[k].t=++showT; return SHOW[k]||null; }      // 絵は、えらばれた時に読みこむ
 const letDown=()=>{ const s=wear(); return s&&s.hair?s:null; };      // 髪をおろしている時（おでこの生えぎわが変わる）
 // 着がえの絵を、顔の上に重ねる。首までの小麦色のファンデは、新しい首にも
@@ -403,17 +403,22 @@ function putOn(tint,a){ const s=wear(); if(!s) return; g.save(); g.globalComposi
   if(tint){ const key=s.name+tint; let c=NECK[key]; if(!c){ c=document.createElement("canvas"); c.width=1024; c.height=1536; const t=c.getContext("2d",CX), d=t.createImageData(1024,1536), n=parseInt(tint.slice(1),16), P=parts(s.img); for(let i=0;i<P.skin.length;i++) if(P.skin[i]&&P.q[i*4+3]){ d.data[i*4]=n>>16; d.data[i*4+1]=(n>>8)&255; d.data[i*4+2]=n&255; d.data[i*4+3]=P.skin[i]*P.q[i*4+3]/255; } t.putImageData(d,0,0); NECK[key]=c; }
     g.globalCompositeOperation="multiply"; g.globalAlpha=a; g.drawImage(c,0,0); }
   g.restore(); }
+// 服の色がえ。w=染める所（220で全部）。how=「やり方,もとの布の色,明暗の強さ,むらとして消す分」。lum=もとの明るさの差を、新しい色につけなおす／tint=白とまざった色の分だけ、色を入れかえる
+function dyed(src,w,how,color){ const o=new Uint8ClampedArray(src), H=how.split(","), R=H.slice(1,4).map(Number), gam=+H[4], T=rgb(color), L0=(R[0]+R[1]+R[2])/3, cut=+H[5], K=new Float32Array(766); for(let i=0;i<766;i++){ const x=Math.log(Math.max(i/3,4)/L0); K[i]=Math.exp(Math.sign(x)*Math.max(0,Math.abs(x)-cut)*gam); }
+  for(let j=0;j<o.length;j+=4){ const a=w[j]/220; if(a<0.02) continue; if(H[0]==="tint"){ for(let e=0;e<3;e++) o[j+e]=src[j+e]+(T[e]-R[e])*a; continue; }
+    const k=K[src[j]+src[j+1]+src[j+2]], q=Math.min(1,a); for(let e=0;e<3;e++){ const v=k<1?T[e]*k:T[e]+(255-T[e])*Math.min(0.75,(k-1)*0.55); o[j+e]=src[j+e]*(1-q)+v*q; } }
+  return o; }
 let showT=0; const PIX={}, FT=150, FH=890, LOW=880;      // LOW=ここから下を、服の絵と入れかえる
 function pix(src,h,f){ if(PIX[src]) return f(PIX[src]); const i=new Image(); i.onload=()=>{ const c=document.createElement("canvas"); c.width=1024; c.height=h; const t=c.getContext("2d",CX); t.drawImage(i,0,0,1024,h); f(t.getImageData(0,0,1024,h).data); }; i.src=src; }
 // 着がえの絵が、まだできていないか（できていなければ作り始める）。できるまで画面は前の姿のままにして、ヘアバンドの姿をはさまない
 // 髪型と服の絵は大きいので、えらばれた時に1つずつ読みこむ（style/hair_○○.js・wear_○○.js）。読めなければ、つぎに描く時にもう一度ためす
 function fetchParts(key,h,w,f){ const L=[]; if(f&&!FRONT_IMG[f].img) L.push("front_"+f); if(h&&!STYLE_IMG[h].img) L.push("hair_"+h); if(!BODY_IMG[w].img) L.push("wear_"+w); let n=L.length, ng=false; const next=()=>{ if(--n) return; const t=BUSY[key]; delete BUSY[key]; if(ng){ FAIL[key]=performance.now(); redraw(); } else { loadStyle(key); if(BUSY[key]) BUSY[key]=t; } };
-  for(const f of L){ const e=document.createElement("script"); e.src="style/"+f+".js?v=4"; e.onload=()=>{ e.remove(); next(); }; e.onerror=()=>{ ng=true; e.remove(); next(); }; document.head.appendChild(e); } }
+  for(const f of L){ const e=document.createElement("script"); e.src="style/"+f+".js?v=5"; e.onload=()=>{ e.remove(); next(); }; e.onerror=()=>{ ng=true; e.remove(); next(); }; document.head.appendChild(e); } }
 let lateT=0, painted=false; const FAIL={}, BUSY={}, late=()=>{ const k=styleKey(); if(!k||SHOW[k]) return false; if(performance.now()-(FAIL[k]||-1e9)<5000) return false; loadStyle(k); return performance.now()-BUSY[k]<(painted?8000:1500); };
 const fitted=()=>new Promise(r=>{ (function f(){ late()?setTimeout(f,40):r(); })(); });
-function loadStyle(key){ if(BUSY[key]) return; BUSY[key]=performance.now(); for(const t of [1550,8050]) setTimeout(()=>{ if(BUSY[key]) redraw(); },t); const [h,w,f]=key.split("+"); if(h&&!STYLE_IMG[h].img||f&&!FRONT_IMG[f].img||!BODY_IMG[w].img){ fetchParts(key,h,w,f); return; } const S=STYLE_IMG[h], F=FRONT_IMG[f], B=BODY_IMG[w], own=S&&S.own===w, W=1024, H=1536, LH=H-LOW, D={}, need=own?[["s",S.img,H],["m",S.mask,H]]:S?[["s",S.img,H],["m",S.mask,H],["l",S.low,LH],["b",B.img,LH],["k",B.mask,LH]]:[["b",B.img,LH],["k",B.mask,LH]]; if(F) need.push(["f",F.img,FH],["n",F.mask,FH]); let n=0;
+function loadStyle(key){ if(BUSY[key]) return; BUSY[key]=performance.now(); for(const t of [1550,8050]) setTimeout(()=>{ if(BUSY[key]) redraw(); },t); const [h,w,f,tc]=key.split("+"); if(h&&!STYLE_IMG[h].img||f&&!FRONT_IMG[f].img||!BODY_IMG[w].img){ fetchParts(key,h,w,f); return; } const S=STYLE_IMG[h], F=FRONT_IMG[f], B=BODY_IMG[w], own=S&&S.own===w&&!tc, W=1024, H=1536, LH=H-LOW, D={}, need=own?[["s",S.img,H],["m",S.mask,H]]:S?[["s",S.img,H],["m",S.mask,H],["l",S.low,LH],["b",B.img,LH],["k",B.mask,LH]]:[["b",B.img,LH],["k",B.mask,LH]]; if(F) need.push(["f",F.img,FH],["n",F.mask,FH]); if(tc) need.push(["y",B.dye,LH]); let n=0;
   for(const [k,u,hh] of need) pix(u,hh,d=>{ D[k]=d; if(++n===need.length) done(); });
-  function done(){ const c=document.createElement("canvas"); c.width=W; c.height=H; const t=c.getContext("2d",CX), o=t.createImageData(W,H), q=o.data, skin=new Uint8Array(W*H), hair=new Uint8Array(W*H);
+  function done(){ if(tc) D.b=dyed(D.b,D.y,B.how,tc); const c=document.createElement("canvas"); c.width=W; c.height=H; const t=c.getContext("2d",CX), o=t.createImageData(W,H), q=o.data, skin=new Uint8Array(W*H), hair=new Uint8Array(W*H);
     if(S){ q.set(D.s); for(let i=0;i<W*H;i++){ skin[i]=D.m[i*4]; hair[i]=D.m[i*4+1]; } }
     if(!own){      // 下から順に: 背景 → うしろの髪 → 首と服 → 前の髪。LOW のさかい目は、少しずつまぜる
       const main=g; g=t; faceClip(); g.fillStyle=g.strokeStyle="#000"; g.fill(); g.lineWidth=8.4; g.stroke(); g=main; const hole=t.getImageData(0,0,W,H).data; t.clearRect(0,0,W,H);
@@ -892,8 +897,9 @@ function remember(){ past.push(snap()); if(past.length>60) past.shift(); }
 function changed(){ const it=item(); if(it.free) paintArt(); else { const s=face[it.key]; if(s) last[it.key]=s.slice(); redraw(); } keep(); refresh(); }
 function put(i,sh,v){ const it=item(), o=face[it.key]||before(it), n=[i==null?o[0]:i, sh==null?o[1]:sh, v==null?o[2]:v]; if(it.self){ me=Object.assign({},me,{[it.key]:[n[0],n[1]]}); return; } if(it.free) last[it.key]=n; else face[it.key]=n; }
 function edit(o){ art={st:art.st.map((e,i)=>i===sel?Object.assign({},e,o):e),ink:art.ink}; }        // 選んでいるかざりを、差しかえる
+const DYED={};      // 服ごとに、さいごに選んだ色
 function pick(i){ const it=item(), s=face[it.key];
-  if(it.self){ if(me[it.key][0]===i) return; remember(); put(i); if(it.key==="bang"&&!me.style[0]) me=Object.assign({},me,{style:[1,0]});      // ヘアバンドのままでは前髪が見えないので、髪をおろす
+  if(it.self){ if(me[it.key][0]===i) return; remember(); if(it.key==="dye") DYED[me.wear[0]]=i; else if(it.key==="wear"){ DYED[me.wear[0]]=me.dye[0]; me=Object.assign({},me,{dye:[DYED[i]||0,0]}); } put(i); if(it.key==="bang"&&!me.style[0]) me=Object.assign({},me,{style:[1,0]});      // ヘアバンドのままでは前髪が見えないので、髪をおろす
     SE.on(); changed(); into($("opts"),$("opts").children[i]); return; }
   if(it.free){ if(i<0){ if(!has(it)) return; remember(); art=it.free==="ink"?{st:art.st,ink:[]}:{st:art.st.filter(o=>o.k!==it.key),ink:art.ink}; sel=-1; if(it.free==="ink") inkAll(); SE.off(); }
     else { put(i); if(it.free==="ink"&&it.shapes[before(it)[1]][0]==="erase") put(i,0); if(art.st[sel]&&!fresh){ remember(); edit({c:i}); } else sel=-1; SE.on(); did(0); }
