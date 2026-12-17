@@ -39,18 +39,44 @@ window.ITEMS = [
     { name:"奥二重", sw:"#fdeae2 url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%23fdeae2'/%3E%3Cellipse cx='20' cy='24' rx='6' ry='7' fill='%238a6257'/%3E%3Cpath d='M8 24Q20 11 32 24' fill='none' stroke='%234a3430' stroke-width='3'/%3E%3Cpath d='M6 21Q12 13 20 13' fill='none' stroke='%23c98474' stroke-width='1.8'/%3E%3C/svg%3E\") center/cover", fx:"折り目が、目じりの方だけ見える", look:{fold:0.5,open:0.93} },
     { name:"一重", sw:"#fdeae2 url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%23fdeae2'/%3E%3Cellipse cx='20' cy='24' rx='6' ry='7' fill='%238a6257'/%3E%3Cpath d='M8 24Q20 11 32 24' fill='none' stroke='%234a3430' stroke-width='3'/%3E%3C/svg%3E\") center/cover", fx:"折り目のない、すっきりした目もと", look:{fold:0,open:0.84} } ]},
   /* ---------- 髪と服（この3つを選んでいる間は、着がえた姿で見せる）---------- */
-  { key:"style", g:9, self:1, name:"髪型", view:"dress", v:0, eff:"できあがりの時の髪型",
-    info:["メイクの間は、髪をまとめたヘアバンドの姿です。「できあがり」をおすと、えらんだ髪型と服に着がえます。","髪。","髪をおろすと、ほおの外がわと、おでこがかくれます。かくれる所は、うすくても大丈夫です。おでこを出す髪型は、まゆと肌のつやが目立ちます。","さいご。"], colors:[
+  { key:"bang", g:9, self:1, name:"前髪", view:"dress", v:0, eff:"できあがりの時の前髪",
+    info:["前髪で、顔の形とまゆの見え方が変わります。どの前髪も、どの後ろ髪とも組み合わせられます。","おでこ。","おでこがかくれると、目もとが主役になります。おでこを出すと、まゆと肌のつやが目立ちます。顔の横に毛をたらすと、顔が細く見えます。","さいご。"], colors:[
+    { name:"うすめ", sw:FRONT_IMG.thin.sw, fx:"おでこがすける前髪。やさしくて、今っぽい印象", look:"thin" },
+    { name:"ぱっつん", sw:FRONT_IMG.pattsun.sw, fx:"まっすぐ切りそろえた前髪。目もとが、いちばん目立つ", look:"pattsun" },
+    { name:"ななめ", sw:FRONT_IMG.side.sw, fx:"横に流した前髪。落ち着いて、上品な印象", look:"side" },
+    { name:"センター分け", sw:FRONT_IMG.center.sw, fx:"まん中で分けて、おでこを出す。大人っぽい", look:"center" },
+    { name:"ふんわり", sw:FRONT_IMG.fluffy.sw, fx:"短めの毛を、ふんわり横に。軽くて元気な印象", look:"fluffy" },
+    { name:"姫カット", sw:FRONT_IMG.hime.sw, fx:"ぱっつんに、あごの長さの横の髪。黒髪にすると、お人形のよう", look:"hime" },
+    { name:"触覚", sw:FRONT_IMG.shokkaku.sw, fx:"顔の横に、細い毛束を1本ずつ。顔が細く見える", look:"shokkaku" },
+    { name:"カーテン", sw:FRONT_IMG.curtain.sw, fx:"左右に丸く流れる、長めの前髪。小顔に見える", look:"curtain" },
+    { name:"くるん", sw:FRONT_IMG.curl.sw, fx:"毛先を内がわに巻いた、まるい前髪。あまい印象", look:"curl" },
+    { name:"ギザギザ", sw:FRONT_IMG.giza.sw, fx:"とがった毛束の前髪。アニメのキャラクターのよう", look:"giza" },
+    { name:"オン眉", sw:FRONT_IMG.omayu.sw, fx:"まゆより上の、短いぱっつん。まゆメイクが主役になる", look:"omayu" },
+    { name:"かき上げ", sw:FRONT_IMG.kakiage.sw, fx:"根もとから立ち上げて、横へ。かっこいい印象", look:"kakiage" },
+    { name:"おでこ出し", sw:FRONT_IMG.all.sw, fx:"前髪を全部うしろへ。つやのある肌がはえる", look:"all" } ]},
+  { key:"style", g:9, self:1, name:"後ろ髪", view:"dress", v:0, eff:"できあがりの時の、うしろの髪型",
+    info:["メイクの間は、髪をまとめたヘアバンドの姿です。「できあがり」をおすと、えらんだ髪型と服に着がえます。","髪。","髪をおろすと、ほおの外がわがかくれて、顔が細く見えます。まとめると、あごの線とチークがはっきり見えます。","さいご。"], colors:[
     { name:"ヘアバンド", sw:STYLE_IMG.band.sw, fx:"髪をまとめた、メイク中のままの姿", look:"" },
-    { name:"ロング", sw:STYLE_IMG.long.sw, fx:"うすい前髪のロング。ほおの横がかくれて、やさしい印象", look:"long" },
-    { name:"ボブ", sw:STYLE_IMG.bob.sw, fx:"ななめ前髪のボブ。首もとがすっきり見える", look:"bob" },
-    { name:"巻き髪", sw:STYLE_IMG.dress.sw, fx:"おでこを出した巻き髪。はなやかで、大人っぽい", look:"dress" },
-    { name:"ツイン", sw:STYLE_IMG.twin.sw, fx:"ゆるいツインテール。元気で、かわいい印象", look:"twin" },
+    { name:"ロング", sw:STYLE_IMG.long.sw, fx:"胸までのロング。ほおの横がかくれて、やさしい印象", look:"long" },
+    { name:"ボブ", sw:STYLE_IMG.bob.sw, fx:"あごの長さのボブ。首もとがすっきり見える", look:"bob" },
+    { name:"巻き髪", sw:STYLE_IMG.dress.sw, fx:"ハーフアップの巻き髪。はなやかで、大人っぽい", look:"dress" },
+    { name:"ローツイン", sw:STYLE_IMG.twin.sw, fx:"耳の下で結んだツインテール。おとなしめで、かわいい", look:"twin" },
     { name:"ショート", sw:STYLE_IMG.short.sw, fx:"まるみのあるショート。目もとが、いちばん目立つ", look:"short" },
-    { name:"姫カット", sw:STYLE_IMG.hime.sw, fx:"まっすぐ切りそろえた髪。黒髪にすると、お人形のよう", look:"hime" },
-    { name:"おだんご", sw:STYLE_IMG.odango.sw, fx:"ふたつのおだんご。顔まわりがすっきりして、かわいい", look:"odango" },
+    { name:"ストレート", sw:STYLE_IMG.straight.sw, fx:"つやのある、まっすぐなロング。きりっとした印象", look:"straight" },
+    { name:"ふたつおだんご", sw:STYLE_IMG.odango.sw, fx:"頭の上に、おだんごをふたつ。顔まわりがすっきり", look:"odango" },
     { name:"三つ編み", sw:STYLE_IMG.braid.sw, fx:"ゆるいおさげ。そばかすや、うすいメイクとよく合う", look:"braid" },
-    { name:"ポニーテール", sw:STYLE_IMG.pony.sw, fx:"高く結んだ髪。あごの線が出て、明るい印象", look:"pony" } ]},
+    { name:"ポニーテール", sw:STYLE_IMG.pony.sw, fx:"高く結んだ髪。あごの線が出て、明るい印象", look:"pony" },
+    { name:"ツインテール", sw:STYLE_IMG.twinhi.sw, fx:"高い所で結んだ、ボリュームのあるツイン。キャラクターのよう", look:"twinhi" },
+    { name:"猫耳ヘア", sw:STYLE_IMG.neko.sw, fx:"髪を結んで作った、猫の耳の形。はね上げラインとよく合う", look:"neko" },
+    { name:"縦ロール", sw:STYLE_IMG.roll.sw, fx:"お嬢さまのような、くるくるの巻き髪", look:"roll" },
+    { name:"ハーフツイン", sw:STYLE_IMG.halftwin.sw, fx:"上だけ結んで、残りはおろす。アイドルのような髪型", look:"halftwin" },
+    { name:"髪のリボン", sw:STYLE_IMG.ribbon.sw, fx:"髪そのもので作った、大きなリボン。かざりのかわりに", look:"ribbon" },
+    { name:"わっか", sw:STYLE_IMG.loop.sw, fx:"三つ編みを輪にした髪型。昔のお姫さまのよう", look:"loop" },
+    { name:"おだんごハーフ", sw:STYLE_IMG.halfbun.sw, fx:"てっぺんにおだんごをひとつ。ラフで、かわいい", look:"halfbun" },
+    { name:"片三つ編み", sw:STYLE_IMG.sidebraid.sw, fx:"片側に寄せた、太い三つ編み。やわらかくて大人っぽい", look:"sidebraid" },
+    { name:"ウルフ", sw:STYLE_IMG.wolf.sw, fx:"えり足だけが長い髪型。クールなメイクに", look:"wolf" },
+    { name:"ふわふわ", sw:STYLE_IMG.perm.sw, fx:"くるくるパーマのボブ。横に広がって、顔が小さく見える", look:"perm" },
+    { name:"ウェーブ", sw:STYLE_IMG.wave.sw, fx:"とても長い、ゆるい波の髪。人魚のような印象", look:"wave" } ]},
   { key:"hair", g:9, self:1, name:"髪の色", view:"dress", v:0, eff:"髪の色をえらぶ",
     info:["髪とまゆの色がはなれすぎると、まゆだけが目立ちます。","髪と、もとのまゆ毛。","まゆは、髪より少し明るい色にすると自然です。眉マスカラで、毛の色も合わせられます。","メイクの前か、さいご。"], colors:[
     { name:"ブラウン", sw:"#9c7b72", fx:"やわらかい印象。どのメイクにも合わせやすい", look:null },
@@ -72,7 +98,17 @@ window.ITEMS = [
     { name:"デニム", sw:BODY_IMG.denim.sw, fx:"デニムジャケット。オレンジや茶色のメイクに合う", look:"denim" },
     { name:"黒ドレス", sw:BODY_IMG.black.sw, fx:"黒いドレス。赤い口紅や、はっきりした目もとに合う", look:"black" },
     { name:"浴衣", sw:BODY_IMG.yukata.sw, fx:"あさがおの浴衣。赤いアイラインや、ティントに合う", look:"yukata" },
-    { name:"ウェディング", sw:BODY_IMG.wedding.sw, fx:"白いドレス。つやのある肌と、ピンクに合う", look:"wedding" } ]},
+    { name:"ウェディング", sw:BODY_IMG.wedding.sw, fx:"白いドレス。つやのある肌と、ピンクに合う", look:"wedding" },
+    { name:"セーラー服", sw:BODY_IMG.sailor.sw, fx:"こん色のえりに、赤いリボン。うすい学校メイクに合う", look:"sailor" },
+    { name:"ブレザー", sw:BODY_IMG.blazer.sw, fx:"こん色のブレザー。血色のよいチークとティントに合う", look:"blazer" },
+    { name:"メイド服", sw:BODY_IMG.maid.sw, fx:"黒いワンピースに、白いエプロン。涙袋とピンクのメイクに", look:"maid" },
+    { name:"ゴスロリ", sw:BODY_IMG.goth.sw, fx:"黒いレースとえんじのリボン。ボルドーの口紅によく合う", look:"goth" },
+    { name:"アイドル", sw:BODY_IMG.idol.sw, fx:"ステージの衣装。ラメとカラコンを、思いきり", look:"idol" },
+    { name:"チャイナ", sw:BODY_IMG.china.sw, fx:"赤い立ちえり。赤い口紅と、はね上げラインに合う", look:"china" },
+    { name:"振袖", sw:BODY_IMG.furisode.sw, fx:"はなやかな着物。赤い口紅が、いちばんはえる", look:"furisode" },
+    { name:"花柄", sw:BODY_IMG.floral.sw, fx:"小花のワンピース。そばかすと、さくら色に合う", look:"floral" },
+    { name:"タートル", sw:BODY_IMG.turtle.sw, fx:"こげ茶のタートルネック。レンガ色やモカのメイクに", look:"turtle" },
+    { name:"もこもこ", sw:BODY_IMG.moko.sw, fx:"しま模様のルームウェア。すっぴん風のメイクに", look:"moko" } ]},
 
   /* ---------- はだ ---------- */
   { key:"primer", g:0, name:"下地", view:"mid", v:75, eff:"色の力で、はだの悩みを打ち消す",
@@ -87,9 +123,9 @@ window.ITEMS = [
   { key:"base", g:0, name:"ファンデ", view:"all", v:70, shapes:[["satin","ふつう","はだの色むらを、ひとつの色にそろえる"],["dewy","ツヤ","色をそろえて、みずみずしく光らせる"],["matte","マット","色をそろえて、さらっとした陶器はだに"]], eff:"はだの色むらを、ひとつの色にそろえる",
     info:["赤み・くすみ・毛穴をうすくかくして、はだの色をそろえます。ツヤはみずみずしく、マットは毛穴が目立ちにくい仕上がりです。","顔の中心から外へ。あごの線は、うすくぼかす。","濃くするほどかくれますが、首との色の差が出て、お面のように見えます。首と見くらべて決めます。","下地のあと。"], colors:[
     { name:"ナチュラル", sw:"#fbe3d6", fx:"自分の肌に合う色で、色むらをそろえる", look:["#fff3ea","screen",0.2] },
-    { name:"ピンク",     sw:"#fbd8d6", look:["#fddcdc","multiply",0.42,0,0,"#fdebe8"] },
-    { name:"すきとおる", sw:"#f3ecf6", look:["#f1ebfb","multiply",0.42,0,0,"#fbf6ff"] },
-    { name:"ヘルシー",   sw:"#f0cdb0", look:["#f9e0ca","multiply",0.62,0,0,"#fbe6d2"] },
+    { name:"ピンクベージュ", sw:"#f9ddd3", look:["#fde7e1","multiply",0.42,0,0,"#fdefe9"] },
+    { name:"アイボリー", sw:"#fbf0e2", look:["#fffaf2","screen",0.34,0,0,"#fffaf2"] },
+    { name:"ベージュ",   sw:"#f0cdb0", look:["#f9e0ca","multiply",0.62,0,0,"#fbe6d2"] },
     { name:"オークル",   sw:"#e9c096", look:["#f3d3ac","multiply",0.72,0.5,1,"#f1d3b4"] },
     { name:"こむぎ",     sw:"#cf9c72", look:["#dfb088","multiply",0.85,0.66,2,"#dcae8c"] },
     { name:"ココア",     sw:"#a8714e", look:["#b98560","multiply",0.95,0.85,3,"#b07e5a"] },
@@ -265,7 +301,7 @@ window.ITEMS = [
     { name:"ピンク",     sw:"#fbd3de", look:["#fff6f9","#f4b2c4"] },
     { name:"ラベンダー", sw:"#e2d8f6", look:["#fbf8ff","#cdbcec"] },
     { name:"ゴールド",   sw:"#f0cf83", look:["#fff6d8","#eabf6a"] },
-    { name:"ブルー",     sw:"#cfe4f6", look:["#f6fbff","#b3d0ea"] } ]},
+    { name:"ブルー",     sw:"#cfe4f6", look:["#f6fbff","#c3dcf4"] } ]},
   { key:"nose", g:4, name:"ノーズシャドウ", view:"mid", v:55, shapes:[["line","鼻すじ","両わきに影。鼻が細く、高く見える"],["tip","鼻先","鼻先に影。鼻が短く、小さく見える"]], eff:"影をつけて、鼻を高く細く見せる",
     info:["鼻の両わきを暗くすると、まん中が高く見えます。鼻先だけに入れると、鼻が短く小さく見えます。","まゆ頭の下のくぼみから、鼻のわきへ。","まゆ頭の下を濃くしすぎると、こわい顔に見えます。はだより少し暗いだけの色で。","パウダーのあと。"], colors:[
     { name:"ベージュ",   sw:"#dcb8a2", look:"#d0a28a" },
@@ -382,8 +418,8 @@ window.ITEMS = [
 ];
 
 /* 最初の画面で、つぎつぎに変わって見せる顔。 コスメ: [色の番号, 入れ方の番号, 濃さ] */
-/* 最初の画面で見せる髪型と服（LOOKS と同じならび。番号は「髪型」「服」「髪の色」の何番目か） */
-window.DEMO = [ { style:8, wear:6, hair:0 }, { style:7, wear:1, hair:0 }, { style:3, wear:5, hair:0 }, { style:6, wear:8, hair:1 } ];
+/* 最初の画面で見せる髪型と服（LOOKS と同じならび。番号は「後ろ髪」「前髪」「服」「髪の色」の何番目か） */
+window.DEMO = [ { style:8, bang:0, wear:17, hair:0 }, { style:10, bang:6, wear:14, hair:0 }, { style:1, bang:7, wear:5, hair:0 }, { style:11, bang:1, wear:13, hair:1 } ];
 window.LOOKS = [
   { base:[0,0,80], conceal:[0,0,95], powder:[1,0,45], brow:[0,0,50], lens:[0,1,70], shadow:[4,1,65], glitter:[0,0,40], liner:[1,0,35], curl:[0,0,90], mascara:[1,0,55], namida:[0,0,50], cheek:[2,0,55], balm:[0,0,80], lip:[1,1,65], gloss:[2,0,60], nose:[0,0,25] },
   { base:[2,0,60], conceal:[0,0,95], powder:[2,0,55], brow:[3,0,45], lens:[4,1,70], shadow:[7,1,70], glitter:[4,0,60], liner:[5,1,45], curl:[0,0,90], mascara:[1,0,70], namida:[3,0,45], cheek:[1,2,38], balm:[0,0,80], lip:[2,0,50], gloss:[1,0,80] },
