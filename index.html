@@ -82,6 +82,9 @@
   #opts{height:70px;padding:0 8px;gap:0;position:relative}
   .opt{flex:none;width:62px;border:0;background:none;padding:0;font-size:10.5px;line-height:1;color:var(--ink);white-space:nowrap;display:flex;flex-direction:column;align-items:center}
   .opt:active{transform:none}
+  .opt.mem span::after{content:"★";position:absolute;right:5px;top:5px;font-size:11px;line-height:1;color:#f0a63a}     /* 月額メンバー限定の色 */
+  #shapes button.mem::after{content:"★";margin-left:2px;font-size:10px;color:#f0a63a} #shapes button.lock{opacity:.6} #shapes button.lock::after{content:"限定";margin-left:3px;font-size:9px;font-weight:800;color:#fff;background:#e0688c;border-radius:999px;padding:2px 5px}
+  .opt.lock{opacity:.6} .opt.lock span::after{content:"限定";right:2px;top:4px;font-size:9px;font-weight:800;color:#fff;background:#e0688c;border-radius:999px;padding:3px 5px}
   /* コスメは、ポケットの口（下のはし）で切れて見える。選ぶと、ひょいと持ち上がる */
   .opt span{flex:none;width:62px;height:52px;overflow:hidden;position:relative;display:block}
   .opt i{position:absolute;left:50%;bottom:-11px;width:var(--w,40px);height:var(--h,40px);margin-left:calc(var(--w,40px)/-2);transition:transform .24s cubic-bezier(.3,1.7,.5,1)}
@@ -138,6 +141,10 @@
   .row button{flex:1;padding:11px 4px;border-radius:14px;border:2px solid var(--line);background:#fff;font-size:13.5px;font-weight:700;white-space:nowrap}
   #card{display:block;margin:0 auto;width:auto;height:auto;max-width:100%;max-height:52vh;border-radius:16px;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
   #hold{font-size:12px;margin-top:6px}
+  #sSlots{z-index:7;padding-top:14px} #sSlots h2{margin:0 0 8px;font-size:20px;font-weight:900;text-align:center} #sSlots .big{position:sticky;bottom:0;margin-top:10px;padding:11px;font-size:16px}
+  #slotNew{display:flex;gap:8px} #slotNew input,.slot input{flex:1;min-width:0;width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:9px 12px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);-webkit-user-select:text;user-select:text}
+  #slotNew button{flex:none;border:0;border-radius:12px;background:var(--pink);color:#fff;font-weight:700;font-size:12.5px;line-height:1.3;padding:4px 12px} #slotNew button:disabled{opacity:.45}
+  #slotNote{font-size:12px;min-height:1.6em} .slot{border-top:1px solid #f3dfe5;padding:10px 0} .slot .row{margin-top:8px} .slot .row button.sure{background:#e0688c;border-color:#e0688c;color:#fff}
   .links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px}
   .more-games,.author-x{font-size:13px;font-weight:700;text-decoration:none;padding:7px 15px;border-radius:999px;background:#fff}
   .more-games{color:var(--ink);border:2px solid var(--pink)}
@@ -190,6 +197,7 @@
     <button id="bMir" class="mini">左右対称</button>
     <button id="bLid" class="mini">目をとじる</button>
     <button id="bFar" class="mini">顔全体</button>
+    <button id="bSlots" class="mini" hidden>保存・ロード</button>
     <button id="bBare" class="mini">すっぴん</button>
   </div>
 
@@ -206,6 +214,7 @@
     <p>好きな色を、好きな濃さで。<br>時間も、正解もありません。</p>
     <button class="big" id="bStart">すっぴんから始める</button>
     <div class="row" id="rCont" hidden><button id="bCont">前の続きから</button></div>
+    <div class="row" id="rSlots" hidden><button id="bSlotsT">とっておいたメイク</button></div>
     <div class="links"><a class="more-games" href="https://gunhana.com/">ほかのゲームも遊ぶ</a></div>
   </div>
 
@@ -223,17 +232,27 @@
     <p id="hold"></p>
     <button class="big" id="bShare">Xにポスト</button>
     <div class="row"><button id="bSave">画像を保存</button><button id="bBack">メイクを続ける</button><button id="bNew">はじめから</button></div>
+    <div class="row" id="rKeep" hidden><button id="bKeep">このメイクをとっておく・呼び出す</button></div>
     <div class="links">
       <a class="more-games" href="https://gunhana.com/">ほかのゲームも遊ぶ</a>
       <a class="author-x" href="https://x.com/gunhana_games" target="_blank" rel="noopener">作者のX</a>
     </div>
     <div data-gh-support></div>
   </div>
+
+  <!-- とっておいたメイク（月1,100円からのおまけ）。名前をつけて5つまで。最初の画面・メイク中・できあがりの、どこからでも開く -->
+  <div class="sheet" id="sSlots">
+    <h2>とっておいたメイク</h2>
+    <div id="slotNew"><input id="slotName" maxlength="12" placeholder="名前（例：デート用）" aria-label="とっておくメイクの名前"><button id="bSlotAdd">いまのメイクを<br>とっておく</button></div>
+    <p id="slotNote"></p>
+    <div id="slotList"></div>
+    <button class="big" id="bSlotsX">とじる</button>
+  </div>
 </div>
 <script src="face.js?v=1"></script>
-<script src="style.js?v=6"></script>
+<script src="style.js?v=8"></script>
 <script src="pouch.js?v=1"></script>
-<script src="scenes.js?v=10"></script>
+<script src="scenes.js?v=15"></script>
 <script src="audio.js?v=1"></script>
 <script>
 "use strict";
@@ -381,7 +400,7 @@ function bake(name,key,fn){ let e=BAKED[name]; const x=250,y=340,w=524,h=640;
 /* ================= 顔をえらぶ（肌の色・悩み・目の形・髪の色）=================
    元の絵は1組だけ。色は、はだと髪の部分だけを塗りかえた絵を作る。目の形は、描き終わった顔の目のまわりを、たてに動かして作る（warp）。
    me = { 項目: [えらんだ番号, 形の番号] } */
-let me={skin:[0,0],trouble:[0,0],eye:[0,0],hair:[0,0],style:[1,0],bang:[0,0],wear:[1,0],dye:[0,0]};
+let me={skin:[0,0],trouble:[0,0],eye:[0,0],hair:[0,0],style:[1,0],bang:[0,0],wear:[1,0],dye:[0,0],glasses:[0,0],pierce:[0,0],pin:[0,0]};
 const self=k=>{ const d=mode==="title"&&DEMO[demo]; if(d&&k==="dye") return null; return ITEMS.find(i=>i.key===k).colors[d&&k in d?d[k]:me[k][0]].look; }, lidType=()=>self("eye"), tilt=()=>ITEMS.find(i=>i.key==="eye").shapes[me.eye[1]][0];
 const rgb=h=>{ const n=parseInt(h.slice(1),16); return [n>>16,(n>>8)&255,n&255]; }, hex=a=>"#"+a.map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,"0")).join("");
 const onSkin=(c,k)=>{ const a=rgb(c), b=rgb(self("skin")[0]||"#ffffff"); return hex(a.map((v,i)=>v*(1+(b[i]/255-1)*(k==null?1:k)))); };      // 明るい肌用の色を、えらんだ肌に合わせる
@@ -722,6 +741,7 @@ if(pearl) shimmer("#d9bfe8",a,5); } }
   }
   warp(L,blink);
   { const q=L.base, tan=q&&q.c[3]&&(q.c[4]||0)>SK[1]; putOn(tan?q.c[5]:"",tan?neckA(q,SK[1]):0); }
+  if(dressed){ g.save(); g.globalCompositeOperation="source-over"; g.globalAlpha=1; accHair=self("hair")||""; for(const k of ["pin","pierce","glasses"]){ const v=self(k); if(v) ACC[k](g,v); } g.restore(); }
 }
 
 /* ================= かざりと落書き =================
@@ -736,8 +756,59 @@ const STAMP={                                                       // 形は、
   ribbon:t=>{ for(const s of [-1,1]){ t.moveTo(0,0); t.bezierCurveTo(s*0.5,-0.75,s*1.2,-0.75,s*1.15,-0.1); t.bezierCurveTo(s*1.2,0.5,s*0.5,0.45,0,0); t.moveTo(0,0.05); t.lineTo(s*0.75,0.95); t.lineTo(s*0.42,0.92); t.lineTo(s*0.2,1.05); t.closePath(); } t.moveTo(0.24,-0.02); t.arc(0,-0.02,0.24,0,7); },
   moon:t=>{ t.arc(0,0,1,0.62,5.66); t.bezierCurveTo(-0.15,-0.55,-0.15,0.55,0.81,0.58); },
   drop:t=>{ t.moveTo(0,-1.1); t.bezierCurveTo(0.35,-0.45,0.78,-0.05,0.78,0.35); t.arc(0,0.35,0.78,0,Math.PI); t.bezierCurveTo(-0.78,-0.05,-0.35,-0.45,0,-1.1); },
-  bolt:t=>{ t.moveTo(0.25,-1.1); t.lineTo(-0.65,0.15); t.lineTo(-0.05,0.15); t.lineTo(-0.3,1.1); t.lineTo(0.65,-0.25); t.lineTo(0.05,-0.25); t.closePath(); } };
+  bolt:t=>{ t.moveTo(0.25,-1.1); t.lineTo(-0.65,0.15); t.lineTo(-0.05,0.15); t.lineTo(-0.3,1.1); t.lineTo(0.65,-0.25); t.lineTo(0.05,-0.25); t.closePath(); },
+  // ここから下は、月額メンバー限定の形
+  sakura:t=>{ for(let i=0;i<5;i++){ const a=i*Math.PI*0.4, c=Math.cos(a), n=Math.sin(a), P=(x,y)=>[x*c-y*n,x*n+y*c]; t.moveTo(0,0); t.bezierCurveTo(...P(-0.66,-0.35),...P(-0.52,-0.98),...P(-0.15,-1.1)); t.lineTo(...P(0,-0.9)); t.lineTo(...P(0.15,-1.1)); t.bezierCurveTo(...P(0.52,-0.98),...P(0.66,-0.35),0,0); } },
+  crown:t=>{ t.moveTo(-0.95,0.72); t.lineTo(-1.08,-0.5); t.lineTo(-0.5,0.02); t.lineTo(0,-0.9); t.lineTo(0.5,0.02); t.lineTo(1.08,-0.5); t.lineTo(0.95,0.72); t.closePath(); },
+  note:t=>{ t.moveTo(0.1,0.52); t.ellipse(-0.3,0.64,0.42,0.33,-0.3,0,7); t.moveTo(-0.06,0.6); t.lineTo(-0.06,-1.05); t.lineTo(0.1,-1.05); t.bezierCurveTo(0.85,-0.8,0.9,-0.3,0.6,0.08); t.bezierCurveTo(0.62,-0.32,0.42,-0.48,0.1,-0.52); t.lineTo(0.1,0.6); t.closePath(); },
+  spark:t=>{ for(let i=0;i<8;i++){ const r=i%2?0.3:1.12, a=-Math.PI/2+i*Math.PI/4; t[i?"lineTo":"moveTo"](Math.cos(a)*r,Math.sin(a)*r); } t.closePath(); },
+  clover:t=>{ for(let i=0;i<4;i++){ const a=Math.PI/4+i*Math.PI/2, x=Math.cos(a)*0.5, y=Math.sin(a)*0.5-0.2; t.moveTo(x+0.5,y); t.arc(x,y,0.5,0,7); } t.moveTo(-0.08,0.1); t.lineTo(0.22,1.1); t.lineTo(0.4,1.04); t.lineTo(0.1,0.05); t.closePath(); },
+  cat:t=>{ t.moveTo(0.95,0.18); t.ellipse(0,0.18,0.95,0.8,0,0,7); for(const s of [-1,1]){ t.moveTo(s*0.92,0.05); t.lineTo(s*0.88,-1.02); t.lineTo(s*0.18,-0.55); t.closePath(); } },
+  paw:t=>{ t.moveTo(0.62,0.42); t.ellipse(0,0.42,0.62,0.5,0,0,7); for(const e of [[-0.78,-0.12,0.27],[-0.29,-0.66,0.29],[0.29,-0.66,0.29],[0.78,-0.12,0.27]]){ t.moveTo(e[0]+e[2],e[1]); t.arc(e[0],e[1],e[2],0,7); } } };
 const itemOf=k=>ITEMS.find(i=>i.key===k);
+/* ================= アクセサリー（めがね・ピアス・髪かざり）=================
+   着がえた姿の、いちばん上にかく。t=かく先。場所は、顔の絵と同じ（1024×1536）。ACC_BOX = 見本にうつす所 [中心x, 中心y, 幅] */
+let accHair="";                                                     // ねこ耳の色（髪の色）
+const EAR=[266,778];                                                // 左の耳たぶ。右は、左右を返した所
+const ACC={
+  glasses(t,v){ const cy=676, X=[384,640], hw=v==="round"?86:v==="red"?87:v==="heart"?96:91, col={round:"#c9a04e",black:"#2e2629",red:"#c8283e",tort:"#7a4a22",sun:"#2e2629",heart:"#e0406c"}[v], lw={round:6,black:13,red:10,tort:13,sun:12,heart:9}[v];
+    const lens=(x,dy)=>{ const y=cy+(dy||0); t.beginPath(); if(v==="round") t.ellipse(x,y,86,80,0,0,7); else if(v==="heart"){ t.save(); t.translate(x,y+6); t.scale(88,84); STAMP.heart(t); t.restore(); }
+      else { const w=v==="red"?174:182, h=v==="red"?124:134, r=v==="red"?58:36, a=x-w/2, b=y-h/2; t.moveTo(a+r,b); t.arcTo(a+w,b,a+w,b+h,r); t.arcTo(a+w,b+h,a,b+h,r); t.arcTo(a,b+h,a,b,r); t.arcTo(a,b,a+w,b,r); t.closePath(); } };
+    const frame=(dy,c)=>{ t.strokeStyle=c; t.lineWidth=lw; t.lineCap="round"; t.lineJoin="round"; for(const x of X){ lens(x,dy); t.stroke(); }
+      t.lineWidth=lw*0.8; t.beginPath(); t.moveTo(384+hw-3,cy-12+dy); t.quadraticCurveTo(512,cy-32+dy,640-hw+3,cy-12+dy); t.stroke();                                  // 鼻の上のわたり
+      for(const d of [-1,1]){ t.beginPath(); t.moveTo(512+d*(128+hw-2),cy-12+dy); t.lineTo(512+d*254,cy-18+dy); t.stroke(); } };                                          // 耳にかける所
+    if(v==="sun"||v==="heart") for(const x of X){ const gr=t.createLinearGradient(0,cy-80,0,cy+80); if(v==="sun"){ gr.addColorStop(0,"rgba(38,30,40,.93)"); gr.addColorStop(1,"rgba(96,66,78,.78)"); } else { gr.addColorStop(0,"rgba(226,60,112,.72)"); gr.addColorStop(1,"rgba(246,150,180,.5)"); } t.fillStyle=gr; lens(x); t.fill(); }
+    else for(const x of X){ t.fillStyle="rgba(255,255,255,.1)"; lens(x); t.fill(); }
+    frame(5,"rgba(90,50,60,.16)");
+    if(v==="tort"){ const gr=t.createLinearGradient(270,0,754,0); ["#5a3018","#b87a34","#6b3d1e","#c98a3c","#5a3018","#a8702e","#6b3d1e","#c98a3c","#5a3018"].forEach((c,i)=>gr.addColorStop(i/8,c)); frame(0,gr); } else frame(0,col);
+    t.strokeStyle="rgba(255,255,255,"+(v==="round"?0.55:0.3)+")"; t.lineWidth=Math.max(2,lw*0.22); for(const x of X){ t.beginPath(); if(v==="heart") t.arc(x-34,cy-30,22,3.5,4.6); else t.arc(x,cy,v==="round"?84:94,3.55,4.25); t.stroke(); }       // ふちの光
+    t.fillStyle="rgba(255,255,255,"+(v==="sun"||v==="heart"?0.3:0.2)+")"; for(const x of X){ t.save(); lens(x); t.clip(); t.beginPath(); t.moveTo(x-70,cy-10); t.lineTo(x-30,cy-80); t.lineTo(x-8,cy-80); t.lineTo(x-58,cy+10); t.closePath(); t.fill(); t.restore(); } },   // レンズのてかり
+  pierce(t,v){ for(const d of [-1,1]){ const x=512+d*(512-EAR[0]), y=EAR[1]; t.save(); t.translate(x,y); t.scale(d,1); t.lineJoin="round"; t.lineCap="round";
+      const charm=(f,r,col,dy)=>{ t.strokeStyle="#d9aa48"; t.lineWidth=2.2; t.beginPath(); t.moveTo(0,3); t.lineTo(0,dy-r*0.8); t.stroke(); t.fillStyle="#e9bf5a"; t.beginPath(); t.arc(0,0,4.5,0,7); t.fill();
+        t.save(); t.translate(0,dy); t.scale(r,r); t.beginPath(); f(t); t.restore(); const gr=t.createLinearGradient(0,dy-r,0,dy+r); gr.addColorStop(0,shadeOf(col,0.3)); gr.addColorStop(1,shadeOf(col,-0.08)); t.fillStyle=gr; t.strokeStyle=shadeOf(col,-0.3); t.lineWidth=2; t.fill(); t.stroke();
+        t.fillStyle="rgba(255,255,255,.7)"; t.beginPath(); t.ellipse(-r*0.36,dy-r*0.36,r*0.2,r*0.11,-0.6,0,7); t.fill(); };
+      if(v==="pearl"){ const gr=t.createRadialGradient(-4,-4,1,0,0,13); gr.addColorStop(0,"#ffffff"); gr.addColorStop(0.55,"#f6efe9"); gr.addColorStop(1,"#cdbfb8"); t.fillStyle="rgba(90,50,60,.2)"; t.beginPath(); t.arc(1,3,13,0,7); t.fill(); t.fillStyle=gr; t.beginPath(); t.arc(0,0,13,0,7); t.fill(); }
+      else if(v==="hoop"||v==="hoops"){ const c=v==="hoop"?"#e2b24a":"#c3c9d4"; for(const [w,k,dx] of [[7,shadeOf(c,-0.2),0],[3.4,shadeOf(c,0.45),-1.5]]){ t.strokeStyle=k; t.lineWidth=w; t.beginPath(); t.ellipse(dx,30,19,30,0,0,7); t.stroke(); } }
+      else if(v==="heart") charm(STAMP.heart,17,"#f27c9d",34);
+      else if(v==="star") charm(STAMP.star,17,"#efc04a",34);
+      else if(v==="drop") charm(STAMP.drop,17,"#76b3ee",36);
+      else if(v==="ribbon"){ t.save(); t.translate(0,8); t.scale(20,20); t.beginPath(); STAMP.ribbon(t); t.restore(); t.fillStyle="#d92f42"; t.strokeStyle="#a31c2e"; t.lineWidth=2; t.fill(); t.stroke(); }
+      t.restore(); } },
+  pin(t,v){ t.lineJoin="round"; t.lineCap="round";
+    const put=(f,x,y,r,rot,col,edge)=>{ t.save(); t.translate(x,y); t.rotate(rot); t.save(); t.translate(2,5); t.scale(r,r); t.beginPath(); f(t); t.restore(); t.fillStyle="rgba(90,50,60,.2)"; t.fill(); t.save(); t.scale(r,r); t.beginPath(); f(t); t.restore();
+      const gr=t.createLinearGradient(0,-r,0,r); gr.addColorStop(0,shadeOf(col,0.25)); gr.addColorStop(1,shadeOf(col,-0.08)); t.fillStyle=gr; t.strokeStyle=edge; t.lineWidth=3; t.stroke(); t.fill(); t.restore(); };
+    if(v==="ribbon"){ put(STAMP.ribbon,790,408,58,0.3,"#f58aa8","#d0607f"); t.fillStyle="#fbd0dc"; t.beginPath(); t.arc(790,407,9,0,7); t.fill(); }
+    else if(v==="flower"){ put(STAMP.flower,792,412,44,0.2,"#ffffff","#e3b3c1"); t.fillStyle="#f6c64e"; t.beginPath(); t.arc(792,412,12,0,7); t.fill(); }
+    else if(v==="pins"){ for(const [x,y] of [[790,404],[800,434]]){ for(const [w,c] of [[13,"#b88a2e"],[9,"#edc45c"]]){ t.strokeStyle=c; t.lineWidth=w; t.beginPath(); t.moveTo(x-44,y+18); t.lineTo(x+44,y-18); t.stroke(); } t.strokeStyle="rgba(255,255,255,.7)"; t.lineWidth=2.5; t.beginPath(); t.moveTo(x-30,y+10); t.lineTo(x+6,y-5); t.stroke(); } }
+    else if(v==="star"){ for(const [w,c] of [[11,"#b88a2e"],[7,"#edc45c"]]){ t.strokeStyle=c; t.lineWidth=w; t.beginPath(); t.moveTo(754,440); t.lineTo(832,402); t.stroke(); } put(STAMP.star,770,424,34,0.2,"#f3c64e","#c2902c"); }
+    else if(v==="tiara"){ t.save(); t.translate(512,316); t.scale(1.45,1.45); t.translate(-512,-352); const P=[[404,352],[430,300],[456,338],[481,280],[498,328],[512,252],[526,328],[543,280],[568,338],[594,300],[620,352]], line=dy=>{ t.beginPath(); P.forEach((p,i)=>t[i?"lineTo":"moveTo"](p[0],p[1]+dy)); t.quadraticCurveTo(512,326+dy,404,352+dy); t.closePath(); };
+      line(5); t.fillStyle="rgba(90,50,60,.2)"; t.fill(); line(0); const gr=t.createLinearGradient(0,252,0,352); gr.addColorStop(0,"#ffffff"); gr.addColorStop(1,"#cfd6e4"); t.fillStyle=gr; t.strokeStyle="#9da6ba"; t.lineWidth=3; t.fill(); t.stroke();
+      for(const [x,y,r,c] of [[512,300,9,"#f27c9d"],[481,312,6,"#76b3ee"],[543,312,6,"#76b3ee"],[430,322,5,"#f27c9d"],[594,322,5,"#f27c9d"]]){ t.fillStyle=c; t.beginPath(); t.arc(x,y,r,0,7); t.fill(); t.fillStyle="rgba(255,255,255,.8)"; t.beginPath(); t.arc(x-r*0.3,y-r*0.3,r*0.3,0,7); t.fill(); } t.restore(); }
+    else if(v==="cat"){ const H=accHair||"#a5806f"; for(const d of [-1,1]){ const m=x=>512+d*x; t.beginPath(); t.moveTo(m(262),322); t.quadraticCurveTo(m(262),200,m(232),142); t.quadraticCurveTo(m(160),190,m(112),238); t.closePath(); t.fillStyle=H; t.strokeStyle=shadeOf(H,-0.3); t.lineWidth=4; t.fill(); t.stroke();
+        t.beginPath(); t.moveTo(m(244),286); t.quadraticCurveTo(m(244),214,m(226),178); t.quadraticCurveTo(m(182),208,m(150),244); t.closePath(); t.fillStyle="#f8c3cf"; t.fill(); } } } };
+const ACC_BOX={ glasses:()=>[512,694,480], pierce:()=>[EAR[0],EAR[1]+22,110], pin:v=>v==="tiara"?[512,256,380]:v==="cat"?[512,235,560]:[792,416,190] };
+for(const k in ACC){ const it=ITEMS.find(i=>i.key===k); it.colors.forEach(c=>{ if(!c.look){ c.sw="#fbeef2"; return; } const n=128, e=document.createElement("canvas"), t=e.getContext("2d"), b=ACC_BOX[k](c.look), z=n/b[2]; e.width=e.height=n; t.fillStyle=k==="pin"&&c.look!=="tiara"&&c.look!=="cat"?"#b79183":"#fdf1ee"; t.fillRect(0,0,n,n); t.setTransform(z,0,0,z,n/2-b[0]*z,n/2-b[1]*z); ACC[k](t,c.look); c.sw=`url(${e.toDataURL()}) center/cover`; }); }
+
 const sizeOf=o=>({mole:[2.2,9],seal:[9,46],stone:[4,20],patch:[10,34]}[o.k]).reduce((a,b)=>a+(b-a)*o.z/100);
 function stampAt(t,o,x,y,flip){ const it=itemOf(o.k), col=it.colors[o.c].look, r=sizeOf(o), s=it.shapes?it.shapes[o.s][0]:""; t.save(); t.translate(x,y); t.scale(flip?-r:r,r);
   const path=(f,dx,dy,k)=>{ t.save(); t.translate(dx||0,dy||0); if(k) t.scale(k,k); t.beginPath(); f(t); t.restore(); };
@@ -795,15 +866,17 @@ function artTo(t){ if(inkCv&&(art.ink.length||hand)) t.drawImage(inkCv,0,0); for
 function paintArt(){ const t=$("ca").getContext("2d",CX); t.clearRect(0,0,1024,1536); artTo(t); const o=art.st[sel]; if(o&&!fresh&&mode==="make"){ t.save(); t.strokeStyle="#e0688c"; t.lineWidth=3; t.setLineDash([7,6]); t.beginPath(); t.arc(o.x,o.y,sizeOf(o)*1.25+9,0,7); t.stroke(); t.restore(); } }
 function redraw(){ if(!queued){ queued=true; requestAnimationFrame(paint); } }
 function bare(d){ dressed=!!d; g=$("c0").getContext("2d",{willReadFrequently:true}); draw({},lid); g=gMain; dressed=styling(); }
+// ---- 月額メンバーのおまけ（段は gunhana-support.js が持つ。0=なし、1=月550円、2=月1,100円、3=月3,300円）----
+const lvl=()=>{ try{ return window.ghMember?window.ghMember.level():0; }catch(e){ return 0; } }, locked=(it,i)=>i>=0&&!!it.colors[i]&&(it.colors[i].m||0)>lvl(), shLock=(it,i)=>!!it.shapes&&!!it.shapes[i]&&(it.shapes[i][3]||0)>lvl();
 const SAVE="make-free-save", used=()=>Object.keys(face).length+art.st.length+art.ink.length;
 function keep(){ try{ localStorage.setItem(SAVE,JSON.stringify({v:2,face,st:art.st,ink:art.ink,rub,me})); }catch(e){} }
 function loadSave(){ try{ const j=JSON.parse(localStorage.getItem(SAVE)||"null"), f={}; if(!j) return null; const old=j.v!==2, src=old?j:j.face;
   if(old) for(const k of ["liner","mascara"]) if(src[k]) src[k][0]++;                          // 前の版では、ブラックがなかった
-  for(const it of ITEMS){ const s=src[it.key]; if(!it.free&&Array.isArray(s)&&it.colors[s[0]]&&(!it.shapes||it.shapes[s[1]])&&s[2]>=0&&s[2]<=100) f[it.key]=s; }
-  const st=(old?[]:j.st||[]).filter(o=>{ const it=itemOf(o.k); return it&&it.free==="stamp"&&it.colors[o.c]&&(!it.shapes||it.shapes[o.s])&&o.z>=0&&o.z<=100&&isFinite(o.x)&&isFinite(o.y); }), ink=(old?[]:j.ink||[]).filter(k=>Array.isArray(k.p)&&k.w>0&&/^#[0-9a-f]{6}$/.test(k.c));
+  for(const it of ITEMS){ const s=src[it.key]; if(!it.free&&Array.isArray(s)&&it.colors[s[0]]&&!locked(it,s[0])&&(!it.shapes||it.shapes[s[1]])&&s[2]>=0&&s[2]<=100) f[it.key]=s; }
+  const st=(old?[]:j.st||[]).filter(o=>{ const it=itemOf(o.k); return it&&it.free==="stamp"&&it.colors[o.c]&&!locked(it,o.c)&&(!it.shapes||it.shapes[o.s])&&!shLock(it,o.s)&&o.z>=0&&o.z<=100&&isFinite(o.x)&&isFinite(o.y); }), ink=(old?[]:j.ink||[]).filter(k=>Array.isArray(k.p)&&k.w>0&&/^#[0-9a-f]{6}$/.test(k.c));
   const rb={}; if(!old&&j.rub) for(const it of ITEMS) if(it.shapes&&!it.free&&!it.self&&Array.isArray(j.rub[it.key])) rb[it.key]=j.rub[it.key].filter(k=>k&&/^(paint|blur|wipe)$/.test(k.t)&&k.w>0&&k.w<400&&Array.isArray(k.p)&&k.p.length>1&&k.p.every(isFinite));
   return Object.keys(f).length+st.length+ink.length?{face:f,art:{st,ink},rub:rb}:null; }catch(e){ return null; } }
-function loadMe(){ try{ const j=JSON.parse(localStorage.getItem(SAVE)||"null"), n={}; if(!j||!j.me) return; if(!j.me.bang&&Array.isArray(j.me.style)) j.me.bang=[[0,0,2,3,0,4,5,0,0,0][j.me.style[0]]||0,0]; for(const it of ITEMS) if(it.self){ const s=j.me[it.key]; n[it.key]=Array.isArray(s)&&it.colors[s[0]]&&(it.shapes?it.shapes[s[1]]:s[1]===0)?[s[0],s[1]]:[it.key==="style"||it.key==="wear"?1:0,0]; } me=n; }catch(e){} }
+function loadMe(){ try{ const j=JSON.parse(localStorage.getItem(SAVE)||"null"), n={}; if(!j||!j.me) return; if(!j.me.bang&&Array.isArray(j.me.style)) j.me.bang=[[0,0,2,3,0,4,5,0,0,0][j.me.style[0]]||0,0]; for(const it of ITEMS) if(it.self){ const s=j.me[it.key]; n[it.key]=Array.isArray(s)&&it.colors[s[0]]&&!locked(it,s[0])&&(it.shapes?it.shapes[s[1]]:s[1]===0)?[s[0],s[1]]:[it.key==="style"||it.key==="wear"?1:0,0]; } me=n; }catch(e){} }
 
 // ---- 顔を映す位置。のせる場所へ近づく ----
 const VIEWS={ all:[512,655,800,800], mid:[512,715,620,480], eye:[512,634,570,290], lip:[512,852,400,190], dress:[512,740,960,1180], wear:[512,860,960,1180] };   // 中心x, 中心y, 映したい幅, 高さ
@@ -836,7 +909,7 @@ addEventListener("pagehide",()=>{ if(bgm) bgm.pause(); });
 
 // ---- 画面の出し入れ ----
 function go(m){
-  mode=m; const mk=m==="make"; info(false); $("ca").style.display=m==="title"?"none":"block"; app.classList.toggle("hand",mk&&touchy(item())); paintArt(); for(const c of document.querySelectorAll(".confetti")) c.remove();
+  mode=m; const mk=m==="make"; slotSheet(false); info(false); $("ca").style.display=m==="title"?"none":"block"; app.classList.toggle("hand",mk&&touchy(item())); paintArt(); for(const c of document.querySelectorAll(".confetti")) c.remove();
   for(const id of ["hud","panel","eyes"]) $(id).style.display=mk?"flex":"none";
   $("sTitle").classList.toggle("show",m==="title"); $("sResult").classList.toggle("show",m==="result");
   if(!mk){ lid=false; far=false; $("coach").style.display=$("fx").style.display="none"; }
@@ -877,10 +950,11 @@ function refresh(){
     else (it.place||it.shapes||[]).map((p,i)=>[p,i]).sort((a,b)=>!it.place&&(b[0][0]==="hand")-(a[0][0]==="hand")).forEach(([p,i])=>{ const b=document.createElement("button"); b.dataset.i=i; if(p[0]==="hand"&&!it.place) b.className="auto"; b.textContent=it.place?p[0]:p[1]; b.onclick=()=>it.place?place(i):shape(i); sh.appendChild(b); });
     $("sl").setAttribute("aria-label",it.free==="ink"?"太さ":it.free?"大きさ":"濃さ");
     into(cats,cats.children[list.indexOf(it)]); if(s) into(box,box.children[s[0]+(it.self?0:1)]); }
-  [...box.children].forEach((b,i)=>b.classList.toggle("on",(s?s[0]:-1)===i-(it.self?0:1)));
+  [...box.children].forEach((b,i)=>{ const k=i-(it.self?0:1), c=k>=0&&it.colors[k]; b.classList.toggle("on",(s?s[0]:-1)===k); b.classList.toggle("mem",!!(c&&c.m)); b.classList.toggle("lock",!!c&&locked(it,k)); });
   const me=s||before(it);
   if(it.free==="stamp"&&shownS!==it.key+me[1]){ shownS=it.key+me[1]; [...box.children].forEach((b,i)=>{ if(i) b.querySelector("i").style.backgroundImage=icon(it,i-1,me[1]); }); }
   [...$("shapes").children].forEach((b,i)=>b.classList.toggle("on",hk?i===1+["paint","blur","wipe"].indexOf(rubMode):it.place?at(it,i)>=0:me[1]===+b.dataset.i));
+  if(!hk&&!it.place&&it.shapes) [...$("shapes").children].forEach(b=>{ const p=it.shapes[+b.dataset.i]; b.classList.toggle("mem",!!(p&&p[3])); b.classList.toggle("lock",shLock(it,+b.dataset.i)); });
   const c=s?solid(it.colors[s[0]].sw):"#f3dfe5", sl=$("sl"); sl.style.visibility=it.self?"hidden":""; sl.classList.toggle("none",!s); sl.style.setProperty("--c",c); sl.firstElementChild.style.background=`linear-gradient(90deg,#fff,${c==="#ffffff"?"#f0d3dc":c})`;
   sl.lastElementChild.style.left=`calc(16px + (100% - 32px)*${me[2]/100})`; sl.setAttribute("aria-valuenow",me[2]);
   $("fx").querySelector("span").textContent=(s&&!it.place&&(it.colors[s[0]].fx||(it.shapes&&it.shapes[s[1]][2])))||it.eff;
@@ -900,6 +974,7 @@ function put(i,sh,v){ const it=item(), o=face[it.key]||before(it), n=[i==null?o[
 function edit(o){ art={st:art.st.map((e,i)=>i===sel?Object.assign({},e,o):e),ink:art.ink}; }        // 選んでいるかざりを、差しかえる
 const DYED={};      // 服ごとに、さいごに選んだ色
 function pick(i){ const it=item(), s=face[it.key];
+  if(locked(it,i)){ SE.off(); $("fx").querySelector("span").textContent="月額メンバー限定です。「できあがり」の画面の下で、くわしく見られます"; return; }
   if(it.self){ if(me[it.key][0]===i) return; remember(); if(it.key==="dye") DYED[me.wear[0]]=i; else if(it.key==="wear"){ DYED[me.wear[0]]=me.dye[0]; me=Object.assign({},me,{dye:[DYED[i]||0,0]}); } put(i); if(it.key==="bang"&&!me.style[0]) me=Object.assign({},me,{style:[1,0]});      // ヘアバンドのままでは前髪が見えないので、髪をおろす
     SE.on(); changed(); into($("opts"),$("opts").children[i]); return; }
   if(it.free){ if(i<0){ if(!has(it)) return; remember(); art=it.free==="ink"?{st:art.st,ink:[]}:{st:art.st.filter(o=>o.k!==it.key),ink:art.ink}; sel=-1; if(it.free==="ink") inkAll(); SE.off(); }
@@ -908,7 +983,9 @@ function pick(i){ const it=item(), s=face[it.key];
   if(i<0){ if(!s) return; remember(); delete face[it.key]; if(rub[it.key]){ rub=Object.assign({},rub); delete rub[it.key]; } SE.off(); changed(); return; }
   if(!s||s[0]!==i){ remember(); put(i); changed(); }
   SE.on(); if(!byHand(it)) stroke(it); did(0); into($("opts"),$("opts").children[i+1]); }
-function shape(i){ const it=item(), s=face[it.key]; { const b=[...$("shapes").children].find(b=>+b.dataset.i===i); if(b&&!byHand(it)) into($("shapes"),b); }
+function shape(i){ const it=item(), s=face[it.key];
+  if(shLock(it,i)){ SE.off(); $("fx").querySelector("span").textContent="月額メンバー限定です。「できあがり」の画面の下で、くわしく見られます"; return; }
+  { const b=[...$("shapes").children].find(b=>+b.dataset.i===i); if(b&&!byHand(it)) into($("shapes"),b); }
   if(it.free){ put(null,i); if(art.st[sel]&&!fresh){ remember(); edit({s:i}); } else sel=-1; SE.on(); changed(); return; }
   if((s||(it.self?me[it.key]:[]))[1]===i) return; remember(); put(null,i); SE.on(); const hd=byHand(it); if(it.lid) lid=hd; app.classList.toggle("hand",touchy(it)); changed(); if(!hd&&!it.self) stroke(it); did(0); }
 function undo(){ if(!past.length) return; const p=past.pop(), ink=art.ink!==p.ink; face=JSON.parse(p.f); art={st:p.st,ink:p.ink}; rub=p.r; me=p.m; app.classList.toggle("hand",touchy(item())); if(item().lid) lid=byHand(item()); sel=-1; if(ink) inkAll(); SE.off(); keep(); redraw(); paintArt(); refresh(); }
@@ -956,7 +1033,7 @@ function info(v){ const it=item(); $("veil").style.display=v?"block":"none"; $("
   if(!it.free&&!it.self){ const A=document.createElement("canvas"); A.width=1024; A.height=1536; const q=CROP[it.key]||{eye:[376,656,250],lip:[514,856,190],all:[512,660,830],mid:[512,760,520]}[it.view], w=q[2], h=w*0.75, f=it.g===0?{}:Object.assign({},face); dressed=false;
     [...$("pair").querySelectorAll("canvas")].forEach((c,i)=>{ if(i){ f[it.key]=(face[it.key]||before(it)).slice(); if(byHand(it)&&!(rub[it.key]||[]).length) f[it.key][1]=0; } else delete f[it.key]; g=A.getContext("2d",CX); draw(look(f),false); g=gMain; c.getContext("2d",CX).drawImage(A,q[0]-w/2,q[1]-h/2,w,h,0,0,400,300); }); }
   const dl=$("facts"); dl.innerHTML=""; ["効果","のせる所","コツ","順番"].forEach((n,i)=>{ const d=document.createElement("div"), a=document.createElement("dt"), b=document.createElement("dd"); a.textContent=n; b.textContent=it.info[i]; d.appendChild(a); d.appendChild(b); dl.appendChild(d); }); }
-$("bInfo").onclick=()=>{ SE.btn(); info(true); }; $("bInfoX").onclick=$("veil").onclick=()=>{ SE.btn(); info(false); };
+$("bInfo").onclick=()=>{ SE.btn(); info(true); }; $("bInfoX").onclick=$("veil").onclick=()=>{ SE.btn(); slotSheet(false); info(false); };
 
 // ---- 濃さのスライダー（指の横の動き＝つまみの動き）----
 (function(){ const el=$("sl"); let was=null;
@@ -995,7 +1072,7 @@ function finish(){
   if(mode!=="make"||busy) return; busy=1; finished=true; lid=false; sel=-1; shut=false; seenAll();
   SE.btn(); bare(); app.classList.add("wipe"); go("show"); paint();
   const w=calm.matches, F=document.fonts, wait=F&&F.load?Promise.all(["900","700","500"].map(n=>F.load(n+' 40px "FreeMaru"',TITLE))).catch(()=>{}):Promise.resolve();
-  const cardDone=Promise.race([wait,new Promise(r=>setTimeout(r,1500))]).then(fitted).then(card);
+  const cardDone=Promise.race([wait,new Promise(r=>setTimeout(r,1500))]).then(fitted).then(()=>card());
   if(!w){ const s=$("shine"); s.style.display="block"; if(s.animate) s.animate([{left:"0px",opacity:0},{opacity:1,offset:.1},{opacity:1,offset:.9},{left:"1024px",opacity:0}],{duration:1100,delay:550,easing:"cubic-bezier(.5,.05,.3,1)",fill:"both"}).onfinish=()=>{ s.style.display="none"; }; }
   setTimeout(()=>{ SE.done(); if(!w) confetti(); },w?700:1300);
   setTimeout(()=>cardDone.then(()=>{ app.classList.remove("wipe"); busy=0; $("sResult").scrollTop=0; go("result"); if(window.ghTrack) ghTrack("result_view"); }),w?1500:3000);
@@ -1005,8 +1082,8 @@ function confetti(){ const cols=["#e98aa6","#f6c85f","#9ad0c2","#b9a2e8","#fff"]
 
 // ---- すっぴんと、できあがりを並べた1枚（1200×960）。下に、使った色 ----
 const PAL=["lip","tint","cheek","shadow","lens","liner","glitter","browmas","brow","gloss","bronze","mascara"];
-function card(){
-  const W=1200, H=960, c=document.createElement("canvas"), x=c.getContext("2d",CX), F=(w,px)=>`${w} ${px}px "FreeMaru","Hiragino Maru Gothic ProN","Yu Gothic UI","Meiryo",sans-serif`; c.width=W; c.height=H;
+function card(k,only){ k=k||1;       // k=2 で、たて・よこ2倍の大きさ（月1,100円からのおまけ）。only=画面の絵は差しかえず、絵だけ返す
+  const W=1200, H=960, c=document.createElement("canvas"), x=c.getContext("2d",CX), F=(w,px)=>`${w} ${px}px "FreeMaru","Hiragino Maru Gothic ProN","Yu Gothic UI","Meiryo",sans-serif`; c.width=W*k; c.height=H*k; x.scale(k,k);
   const rr=(X,Y,w,h,r)=>{ x.beginPath(); x.moveTo(X+r,Y); x.arcTo(X+w,Y,X+w,Y+h,r); x.arcTo(X+w,Y+h,X,Y+h,r); x.arcTo(X,Y+h,X,Y,r); x.arcTo(X,Y,X+w,Y,r); x.closePath(); };
   const A=document.createElement("canvas"); A.width=1024; A.height=1536; const ag=A.getContext("2d",{willReadFrequently:true});
   x.fillStyle="#fbd0dc"; x.fillRect(0,0,W,H); x.fillStyle="#fffaf8"; rr(24,24,W-48,H-48,44); x.fill();
@@ -1022,6 +1099,8 @@ function card(){
       x.beginPath(); x.arc(X,Y,30,0,7); x.fillStyle=fs; x.fill(); x.lineWidth=3; x.strokeStyle="#e3b6c4"; x.stroke();
       x.fillStyle="#6b3f50"; x.font=F(700,20); x.fillText(it.name,X,Y+58); x.fillStyle="#8a5a6a"; x.font=F(500,19); x.fillText(co.name,X,Y+83); }); }
   x.fillStyle="#8a5a6a"; x.font=F(500,22); x.fillText("gunhana.com/make-free",W/2,910);
+  if(lvl()>=1){ x.font=F(700,22); const t="★ サポーター", tw=x.measureText(t).width+34; x.fillStyle="#f0a63a"; rr(W-58-tw,881,tw,40,20); x.fill(); x.fillStyle="#fff"; x.fillText(t,W-58-tw/2,909); }
+  if(only) return c;
   cardCv=c; $("card").src=c.toDataURL("image/jpeg",0.92); cardBlob=null; c.toBlob(b=>{ if(cardCv===c) cardBlob=b; },"image/jpeg",0.92);
   return c;
 }
@@ -1029,7 +1108,11 @@ const touch=()=>matchMedia("(pointer:coarse)").matches;
 const fileOf=()=>new File([cardBlob],"risou-make.jpg",{type:"image/jpeg"});
 const canFile=()=>{ try{ return touch()&&!!cardBlob&&!!navigator.canShare&&navigator.canShare({files:[fileOf()]}); }catch(e){ return false; } };
 $("hold").textContent=touch()?"画像を長押しすると、保存できます":"保存した画像を、ポストに付けられます";
-$("bSave").onclick=async()=>{ SE.btn(); if(canFile()){ try{ await navigator.share({files:[fileOf()]}); return; }catch(e){ if(e.name==="AbortError") return; } }
+$("bSave").onclick=async()=>{ SE.btn();
+  if(lvl()>=2){ const big=card(2,1), b=await new Promise(r=>big.toBlob(r,"image/jpeg",0.92)), f=b&&new File([b],"risou-make.jpg",{type:"image/jpeg"});       // 月1,100円から: 2倍の大きさで保存
+    try{ if(f&&touch()&&navigator.canShare&&navigator.canShare({files:[f]})){ await navigator.share({files:[f]}); return; } }catch(e){ if(e.name==="AbortError") return; }
+    if(b){ const a=document.createElement("a"), u=URL.createObjectURL(b); a.href=u; a.download="risou-make.jpg"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),4000); return; } }
+  if(canFile()){ try{ await navigator.share({files:[fileOf()]}); return; }catch(e){ if(e.name==="AbortError") return; } }
   const a=document.createElement("a"); a.href=cardCv.toDataURL("image/jpeg",0.92); a.download="risou-make.jpg"; document.body.appendChild(a); a.click(); a.remove(); };
 $("bShare").onclick=async()=>{ SE.btn(); const text="わたしの理想のメイク、できました\n#理想メイクシミュレーター";
   if(canFile()){ try{ await navigator.share({files:[fileOf()],text:text+"\n"+SHARE_URL}); return; }catch(e){ if(e.name==="AbortError") return; } }
@@ -1050,6 +1133,30 @@ for(const id of ["cats","opts","shapes"]){ dragScroll($(id)); moreArrows($(id));
 app.addEventListener("scroll",()=>{ app.scrollTop=app.scrollLeft=0; });
 
 $("bStart").onclick=()=>start(); $("bCont").onclick=()=>start(loadSave());
+// ---- メイクを5つまでとっておく（月1,100円からのおまけ）----
+const SLOTS="make-free-slots", slotsGet=()=>{ try{ const a=JSON.parse(localStorage.getItem(SLOTS)||"[]"); return Array.isArray(a)?a.map((o,i)=>typeof o==="string"?{n:"メイク"+(i+1),s:o}:o).filter(o=>o&&typeof o.s==="string").map(o=>({n:String(o.n||"メイク").slice(0,12),s:o.s})).slice(-5):[]; }catch(e){ return []; } };      // 中身は [{n:名前, s:メイク}]。前の版は、メイクだけのならび
+const slotsSet=a=>{ try{ localStorage.setItem(SLOTS,JSON.stringify(a)); return true; }catch(e){ return false; } }, nowSave=()=>JSON.stringify({v:2,face,st:art.st,ink:art.ink,rub,me});
+function slots(){ const n=slotsGet().length, ok=lvl()>=2; $("rSlots").hidden=!(ok&&n); $("bSlotsT").textContent="とっておいたメイク（"+n+"）"; $("rKeep").hidden=$("bSlots").hidden=!ok; if(!ok) slotSheet(false); }
+function slotSheet(v){ const sh=$("sSlots"); if(!v&&!sh.classList.contains("show")) return; sh.classList.toggle("show",v); $("veil").style.display=v?"block":"none"; if(!v) return;
+  $("slotNew").style.display=mode==="title"?"none":"flex"; $("slotName").value=""; $("slotNote").textContent=""; slotList(); sh.scrollTop=0; }
+function slotList(){ const a=slotsGet(), box=$("slotList"), can=mode!=="title", note=t=>{ $("slotNote").textContent=t; }; box.innerHTML=""; $("bSlotAdd").disabled=a.length>=5;
+  if(a.length>=5&&can&&!$("slotNote").textContent) note("5つまでです。下の「上書き」か「消す」を使ってください");
+  if(!a.length){ const p=document.createElement("p"); p.textContent="まだ、とっておいたメイクはありません"; box.appendChild(p); }
+  a.forEach((o,i)=>{ const d=document.createElement("div"), inp=document.createElement("input"), row=document.createElement("div"), btn=(t,f)=>{ const b=document.createElement("button"); b.textContent=t; b.onclick=()=>f(b); row.appendChild(b); };
+    d.className="slot"; row.className="row"; inp.value=o.n; inp.maxLength=12; inp.setAttribute("aria-label","とっておいたメイク "+(i+1)+" の名前");
+    inp.onchange=()=>{ const b=slotsGet(); if(!b[i]) return; b[i].n=inp.value.trim().slice(0,12)||"メイク"+(i+1); inp.value=b[i].n; note(slotsSet(b)?"名前を変えました":"変えられませんでした"); };
+    btn("呼び出す",()=>slotLoad(o.s));
+    if(can) btn("上書き",()=>{ SE.btn(); const b=slotsGet(); if(!b[i]) return; b[i].s=nowSave(); note(slotsSet(b)?"「"+b[i].n+"」に、いまのメイクを上書きしました":"とっておけませんでした（この端末の空きが足りません）"); slotList(); });
+    btn("消す",b=>{ SE.btn(); if(!b.dataset.sure){ b.dataset.sure=1; b.textContent="本当に消す"; b.classList.add("sure"); return; } const c=slotsGet(); c.splice(i,1); slotsSet(c); note("消しました"); slotList(); slots(); });
+    d.append(inp,row); box.appendChild(d); }); }
+// 呼び出す。メイク中なら、ひとつ戻す で、呼び出す前にもどれる
+function slotLoad(s){ SE.on(); if(mode==="title"){ try{ localStorage.setItem(SAVE,s); }catch(e){} loadMe(); const f=loadSave(); $("rCont").hidden=!f; slotSheet(false); start(f); return; }
+  const was=snap(), back=localStorage.getItem(SAVE); try{ localStorage.setItem(SAVE,s); }catch(e){} loadMe(); const f=loadSave()||{face:{},art:{st:[],ink:[]},rub:{}}; if(back===null) localStorage.removeItem(SAVE);
+  past.push(was); if(past.length>60) past.shift(); face=f.face; art=f.art; rub=f.rub; sel=-1; lid=false; finished=false; inkAll(); slotSheet(false); if(mode!=="make") go("make"); app.classList.toggle("hand",touchy(item())); keep(); redraw(); paintArt(); refresh(); }
+$("bSlotAdd").onclick=()=>{ SE.btn(); const a=slotsGet(); if(a.length>=5) return; const n=$("slotName").value.trim().slice(0,12)||"メイク"+(a.length+1); a.push({n,s:nowSave()});
+  $("slotNote").textContent=slotsSet(a)?"「"+n+"」を、とっておきました（"+a.length+"/5）":"とっておけませんでした（この端末の空きが足りません）"; $("slotName").value=""; slotList(); slots(); };
+$("bKeep").onclick=$("bSlots").onclick=$("bSlotsT").onclick=()=>{ SE.btn(); slotSheet(true); }; $("bSlotsX").onclick=()=>{ SE.btn(); slotSheet(false); };
+addEventListener("gh-member",()=>{ slots(); if(mode==="make") refresh(); else if(mode==="result"&&cardCv) card(); });
 $("go").onclick=finish; $("bBack").onclick=()=>{ SE.btn(); go("make"); refresh(); }; $("bNew").onclick=()=>start();
 $("mute").onclick=()=>{ setMute(!muted); if(!muted) SE.btn(); }; $("mute").classList.toggle("off",muted);
 
@@ -1060,7 +1167,7 @@ setInterval(()=>{ if(mode==="title"&&!calm.matches&&!document.hidden){ demo=(dem
 imgOpen.onload=imgClose.onload=()=>{ ready++; redraw(); };
 
 imgOpen.src=FACE_IMG.open; imgClose.src=FACE_IMG.close;
-try{ $("rCont").hidden=!loadSave(); }catch(e){} loadMe(); go("title"); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(layout);
+try{ $("rCont").hidden=!loadSave(); }catch(e){} slots(); loadMe(); go("title"); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(layout);
 window.DBG={ me:()=>me, setMe:m=>{ me=Object.assign({},me,m); shut=false; paint(); if(mode==="make") refresh(); }, rub:()=>rub, setRub:o=>{ rub=o; paint(); }, rubMode:t=>{ rubMode=t; refresh(); }, face:()=>face, set:f=>{ face=f; shut=false; paint(); if(mode==="make") refresh(); }, cat:k=>{ open(ITEMS.findIndex(i=>i.key===k)); }, art:()=>art, setArt:a=>{ art=a; sel=-1; inkAll(); paintArt(); refresh(); }, info, lid:v=>{ lid=v; shut=false; paint(); }, paint, card, look, bgm:()=>bgm, ready:()=>ready>=2, past:()=>past.length };
 </script>
 <!-- アクセス解析ここから -->
@@ -1127,6 +1234,10 @@ window.DBG={ me:()=>me, setMe:m=>{ me=Object.assign({},me,m); shut=false; paint(
 })();
 </script>
 <!-- アクセス解析ここまで -->
+<script>
+// 応援欄に出す、このゲームの月額メンバーのおまけ（gunhana-support.js が読む）
+window.GH_PERKS=[["月550円",["限定のコスメの色（52色）","限定のアクセサリー（めがね・ピアス・髪かざり 16種類）","限定のシールの形（7つ）","できあがりの画像に「★サポーター」の印"]],["月1,100円",["月550円のおまけを全部","＋ 限定の髪型と服（5つずつ）","＋ メイクを5つまで、名前をつけてとっておける","＋ 2倍のきれいな大きさで、画像を保存"]],["月3,300円",["月1,100円と月550円のおまけを全部","＋ 月に1つ、髪型・服・コスメをリクエスト"]]];
+</script>
 <script src="https://gunhana.com/gunhana-support.js" defer></script>
 </body>
 </html>
